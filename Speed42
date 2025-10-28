@@ -1,0 +1,40 @@
+-- Speed 42 Permanent + Ultra FPS Boost (KRNL)
+local p = game.Players.LocalPlayer
+
+-- Speed lock = 42
+local function setSpeed(c)
+    local h = c:WaitForChild("Humanoid")
+    h:GetPropertyChangedSignal("WalkSpeed"):Connect(function()
+        if h.WalkSpeed ~= 42 then
+            h.WalkSpeed = 42
+        end
+    end)
+    h.WalkSpeed = 42
+end
+
+p.CharacterAdded:Connect(setSpeed)
+if p.Character then
+    setSpeed(p.Character)
+end
+
+-- Ultra FPS + Effect/Sound Cleaner
+pcall(function()
+    settings().Rendering.QualityLevel = Enum.QualityLevel.Level01 -- lowest
+    workspace.GlobalShadows = false
+    game.Lighting.FogEnd = 500
+    game.Lighting.Brightness = 1
+    game.Lighting.ShadowSoftness = 0
+    game.Lighting.EnvironmentDiffuseScale = 0
+    game.Lighting.EnvironmentSpecularScale = 0
+
+    for _, v in pairs(workspace:GetDescendants()) do
+        if v:IsA("BasePart") then
+            v.Material = Enum.Material.Plastic
+            v.Reflectance = 0
+        elseif v:IsA("Decal") or v:IsA("Texture") or v:IsA("ParticleEmitter") 
+            or v:IsA("Trail") or v:IsA("Explosion") or v:IsA("Fire") 
+            or v:IsA("Smoke") or v:IsA("Sparkles") or v:IsA("Sound") then
+            v:Destroy()
+        end
+    end
+end)
